@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The brand logo is rendered only through `src/components/Logo.tsx` (uploaded artwork, object-contain, sized by height); no other logo markup or image. Why: one official logo, never cropped or restyled.
+- Sample listings and their search/filter logic live in `src/lib/listings.ts`; the browsing routes share `src/components/BrowsePage.tsx` and keep search text and accommodation filter in the URL. Why: one place to swap in saved data later.

@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuySellRouteImport } from './routes/buy-sell'
+import { Route as CreateAccountRouteImport } from './routes/create-account'
+import { Route as ListingsRouteImport } from './routes/listings'
+import { Route as LostFoundRouteImport } from './routes/lost-found'
+import { Route as NeedSomethingRouteImport } from './routes/need-something'
+import { Route as PostRouteImport } from './routes/post'
+import { Route as RentBorrowRouteImport } from './routes/rent-borrow'
+import { Route as SignInRouteImport } from './routes/sign-in'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BuySellRoute = BuySellRouteImport.update({
+  id: '/buy-sell',
+  path: '/buy-sell',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateAccountRoute = CreateAccountRouteImport.update({
+  id: '/create-account',
+  path: '/create-account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListingsRoute = ListingsRouteImport.update({
+  id: '/listings',
+  path: '/listings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LostFoundRoute = LostFoundRouteImport.update({
+  id: '/lost-found',
+  path: '/lost-found',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NeedSomethingRoute = NeedSomethingRouteImport.update({
+  id: '/need-something',
+  path: '/need-something',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostRoute = PostRouteImport.update({
+  id: '/post',
+  path: '/post',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RentBorrowRoute = RentBorrowRouteImport.update({
+  id: '/rent-borrow',
+  path: '/rent-borrow',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/buy-sell': typeof BuySellRoute
+  '/create-account': typeof CreateAccountRoute
+  '/listings': typeof ListingsRoute
+  '/lost-found': typeof LostFoundRoute
+  '/need-something': typeof NeedSomethingRoute
+  '/post': typeof PostRoute
+  '/rent-borrow': typeof RentBorrowRoute
+  '/sign-in': typeof SignInRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/buy-sell': typeof BuySellRoute
+  '/create-account': typeof CreateAccountRoute
+  '/listings': typeof ListingsRoute
+  '/lost-found': typeof LostFoundRoute
+  '/need-something': typeof NeedSomethingRoute
+  '/post': typeof PostRoute
+  '/rent-borrow': typeof RentBorrowRoute
+  '/sign-in': typeof SignInRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/buy-sell': typeof BuySellRoute
+  '/create-account': typeof CreateAccountRoute
+  '/listings': typeof ListingsRoute
+  '/lost-found': typeof LostFoundRoute
+  '/need-something': typeof NeedSomethingRoute
+  '/post': typeof PostRoute
+  '/rent-borrow': typeof RentBorrowRoute
+  '/sign-in': typeof SignInRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/buy-sell'
+    | '/create-account'
+    | '/listings'
+    | '/lost-found'
+    | '/need-something'
+    | '/post'
+    | '/rent-borrow'
+    | '/sign-in'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/buy-sell'
+    | '/create-account'
+    | '/listings'
+    | '/lost-found'
+    | '/need-something'
+    | '/post'
+    | '/rent-borrow'
+    | '/sign-in'
+  id:
+    | '__root__'
+    | '/'
+    | '/buy-sell'
+    | '/create-account'
+    | '/listings'
+    | '/lost-found'
+    | '/need-something'
+    | '/post'
+    | '/rent-borrow'
+    | '/sign-in'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuySellRoute: typeof BuySellRoute
+  CreateAccountRoute: typeof CreateAccountRoute
+  ListingsRoute: typeof ListingsRoute
+  LostFoundRoute: typeof LostFoundRoute
+  NeedSomethingRoute: typeof NeedSomethingRoute
+  PostRoute: typeof PostRoute
+  RentBorrowRoute: typeof RentBorrowRoute
+  SignInRoute: typeof SignInRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/buy-sell': {
+      id: '/buy-sell'
+      path: '/buy-sell'
+      fullPath: '/buy-sell'
+      preLoaderRoute: typeof BuySellRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create-account': {
+      id: '/create-account'
+      path: '/create-account'
+      fullPath: '/create-account'
+      preLoaderRoute: typeof CreateAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/listings': {
+      id: '/listings'
+      path: '/listings'
+      fullPath: '/listings'
+      preLoaderRoute: typeof ListingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lost-found': {
+      id: '/lost-found'
+      path: '/lost-found'
+      fullPath: '/lost-found'
+      preLoaderRoute: typeof LostFoundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/need-something': {
+      id: '/need-something'
+      path: '/need-something'
+      fullPath: '/need-something'
+      preLoaderRoute: typeof NeedSomethingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post': {
+      id: '/post'
+      path: '/post'
+      fullPath: '/post'
+      preLoaderRoute: typeof PostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rent-borrow': {
+      id: '/rent-borrow'
+      path: '/rent-borrow'
+      fullPath: '/rent-borrow'
+      preLoaderRoute: typeof RentBorrowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuySellRoute: BuySellRoute,
+  CreateAccountRoute: CreateAccountRoute,
+  ListingsRoute: ListingsRoute,
+  LostFoundRoute: LostFoundRoute,
+  NeedSomethingRoute: NeedSomethingRoute,
+  PostRoute: PostRoute,
+  RentBorrowRoute: RentBorrowRoute,
+  SignInRoute: SignInRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
